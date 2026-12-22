@@ -1,6 +1,7 @@
 rm(list = ls())
 
-setwd("/Users/JessicaBerman/Desktop/BIS 560/Final Paper")
+#Edit working directory file path 
+setwd("path/to/NHANES/files")
 library(haven)
 library(dplyr)
 library(survey)
@@ -141,7 +142,7 @@ nhanes_design <- update(
     (LBXHSCRP <= 5 & LBXFER < 15) |
       (LBXHSCRP > 5 & LBXFER < 70)
   ),
-  #Phenotype 5: Ferritin deficiency OR elevated sTfR (Roche upper reference limit)
+  #Phenotype 5: Ferritin deficiency OR elevated sTfR (97.5th percentile cutoff, NHANES lab manual)
   phenotype5 = as.integer(LBXFER < 15 | LBXTFR > 5.33),
   #Inflammation indicator, same CRP cutoff used in phenotype 4
   inflamed = factor(
