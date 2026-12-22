@@ -1,6 +1,7 @@
 rm(list = ls())
 
-setwd("/Users/JessicaBerman/Desktop/BIS 560/Final Paper")
+#Edit working directory file path 
+setwd("path/to/NHANES/files")
 library(haven)
 library(dplyr)
 library(survey)
