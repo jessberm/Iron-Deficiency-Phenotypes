@@ -465,16 +465,20 @@ biomarker_medians <- svyby(
   ci = TRUE,
   keep.var = FALSE
 )
-#Weighted anemia prevalence & 95% CI per group
-#Phenotype 4 only CI is wide (2.9-27.4) -> flag as imprecise per NCHS presentation standards
-anemia_by_group <- svyby(
-  ~phenotype1,
-  ~discordance_3_4,
-  design = nhanes_design,
-  FUN = svymean,
-  vartype = "ci",
-  na.rm = TRUE
-)
+
+#Weighted anemia prevalence & 95% CI per group (t distribution, 15 design df)
+#Phenotype 4 only CI is wide (1.8-28.5) -> flag as imprecise per NCHS presentation standards
+anemia_by_group <- groups_3_4 %>%
+  map_dfr(function(g) {
+    est <- svymean(~phenotype1, subset(nhanes_design, discordance_3_4 == g))
+    ci <- confint(est, df = df_design)
+    tibble(
+      phenotype1 = as.numeric(coef(est)),
+      ci_l = ci[1, 1],
+      ci_u = ci[1, 2]
+    )
+  })
+
 #Combine into one tibble (one row per group)
 #Expected n = 622, 150, 101, 101
 table5 <- tibble(
